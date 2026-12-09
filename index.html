@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — NanoKanbana Feedback Toolkit</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #0f172a; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+    h1 { font-size: 22px; margin-top: 0; color: #1e1b4b; }
+    h2 { font-size: 16px; margin-top: 22px; color: #334155; }
+    p, li { font-size: 14px; color: #334155; }
+    .meta { font-size: 12.5px; color: #64748b; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Privacy Policy — NanoKanbana Feedback Toolkit</h1>
+    <div class="meta">Terakhir diperbarui: 9 Desember 2026</div>
+
+    <p><strong>NanoKanbana Feedback Toolkit</strong> adalah ekstensi browser internal untuk membantu Tutor dan Team Lead mengelola pengisian feedback serta mengekspor laporan rekap dari portal kerja <code>nano-kanbana.vercel.app</code>.</p>
+
+    <h2>1. Data yang Diproses</h2>
+    <ul>
+      <li>Ekstensi hanya membaca dan mengisi data halaman portal saat pengguna mengaktifkan fitur Scan atau Auto-Fill secara eksplisit.</li>
+      <li>Pengguna harus sudah login menggunakan akun masing-masing di browser mereka. Ekstensi tidak pernah membaca, meminta, atau menyimpan kata sandi pengguna.</li>
+    </ul>
+
+    <h2>2. Penyimpanan Lokal</h2>
+    <ul>
+      <li>Preferensi pengguna (template pesan pengingat, filter kelipatan 4, draft JSON AI, hasil scan terakhir sementara, serta URL Web App Google Sheet milik pengguna sendiri) disimpan secara lokal di <code>chrome.storage.local</code> pada browser pengguna.</li>
+      <li>Ekstensi ini tidak memiliki server backend eksternal milik pengembang dan tidak mengirim data ke pihak ketiga mana pun.</li>
+    </ul>
+
+    <h2>3. Sinkronisasi Google Sheet (Opsional)</h2>
+    <ul>
+      <li>Jika pengguna mengisi URL Google Apps Script Web App milik mereka sendiri dan menekan tombol <strong>Kirim ke Google Sheet</strong>, data rekap hanya dikirim langsung ke endpoint Google Apps Script yang dimasukkan pengguna tersebut.</li>
+    </ul>
+
+    <h2>4. Izin Ekstensi</h2>
+    <ul>
+      <li><code>activeTab</code> &amp; <code>scripting</code>: membaca daftar lesson/tabel di tab aktif portal dan menjalankan auto-fill form.</li>
+      <li><code>storage</code>: menyimpan pengaturan lokal, template pesan, dan cache hasil scan sementara.</li>
+      <li><code>tabs</code>: menemukan tab portal yang sedang terbuka untuk menjalankan scan paralel tanpa membuka jendela baru, atau menutup tab sementara setelah selesai.</li>
+      <li><code>host_permissions</code> (<code>nano-kanbana.vercel.app</code>, <code>script.google.com</code>, <code>script.googleusercontent.com</code>): mengakses halaman portal pengguna dan mengirim data ke Google Apps Script Web App milik pengguna.</li>
+    </ul>
+
+    <h2>5. Penghapusan Data</h2>
+    <p>Pengguna dapat menghapus seluruh cache lokal kapan saja menggunakan tombol <strong>Reset</strong> di dalam ekstensi atau dengan menghapus ekstensi dari browser.</p>
+  </div>
+</body>
+</html>
