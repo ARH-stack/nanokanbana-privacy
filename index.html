@@ -16,9 +16,9 @@
 <body>
   <div class="card">
     <h1>Privacy Policy — NanoKanbana Feedback Toolkit</h1>
-    <div class="meta">Terakhir diperbarui: 9 Desember 2026</div>
+    <div class="meta">Terakhir diperbarui: 15 Desember 2026</div>
 
-    <p><strong>NanoKanbana Feedback Toolkit</strong> adalah ekstensi browser internal untuk membantu Tutor dan Team Lead mengelola pengisian feedback serta mengekspor laporan rekap dari portal kerja <code>nano-kanbana.vercel.app</code>.</p>
+    <p><strong>NanoKanbana Feedback Toolkit</strong> adalah ekstensi browser internal untuk membantu Tutor (MT Feedback &amp; Regular Feedback) serta Team Lead mengelola pengisian feedback, pengingat jadwal, dan mengekspor laporan rekap dari portal kerja <code>nano-kanbana.vercel.app</code>.</p>
 
     <h2>1. Data yang Diproses</h2>
     <ul>
@@ -41,7 +41,8 @@
     <ul>
       <li><code>activeTab</code> &amp; <code>scripting</code>: membaca daftar lesson/tabel di tab aktif portal dan menjalankan auto-fill form.</li>
       <li><code>storage</code>: menyimpan pengaturan lokal, template pesan, dan cache hasil scan sementara.</li>
-      <li><code>tabs</code>: menemukan tab portal yang sedang terbuka untuk menjalankan scan paralel tanpa membuka jendela baru, atau menutup tab sementara setelah selesai.</li>
+      <li><code>tabs</code>: menemukan tab portal yang sedang terbuka untuk menjalankan scan paralel atau membaca/mengisi halaman portal di latar belakang tanpa mengganggu tab utama pengguna, lalu menutup tab sementara setelah selesai.</li>
+      <li><code>alarms</code> &amp; <code>notifications</code>: menjadwalkan dan menampilkan notifikasi pengingat lokal di browser pengguna (secara berkala/sebelum deadline) agar Tutor tidak lupa melengkapi feedback.</li>
       <li><code>host_permissions</code> (<code>nano-kanbana.vercel.app</code>, <code>script.google.com</code>, <code>script.googleusercontent.com</code>): mengakses halaman portal pengguna dan mengirim data ke Google Apps Script Web App milik pengguna.</li>
     </ul>
 
