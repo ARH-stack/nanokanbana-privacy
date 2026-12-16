@@ -1,53 +1,1030 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — NanoKanbana Feedback Toolkit</title>
   <style>
-    body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #0f172a; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
-    h1 { font-size: 22px; margin-top: 0; color: #1e1b4b; }
-    h2 { font-size: 16px; margin-top: 22px; color: #334155; }
-    p, li { font-size: 14px; color: #334155; }
-    .meta { font-size: 12.5px; color: #64748b; margin-bottom: 18px; }
+    :root {
+      --bg: #f5f7fc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --indigo: #4f46e5;
+      --indigo-hover: #4338ca;
+      --mint: #10b981;
+      --mint-hover: #059669;
+      --sky: #0284c7;
+      --sky-hover: #0369a1;
+      --rose-bg: #ffe4e6;
+      --rose-fg: #be123c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      width: 440px;
+      padding: 12px 14px 14px;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Mascot */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+      border: 1px solid #dbe4f3;
+      border-radius: 12px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 9px; }
+    .mascot {
+      width: 34px; height: 34px; flex: 0 0 auto;
+      filter: drop-shadow(0 2px 4px rgba(79, 70, 229, 0.14));
+    }
+    .brand-name { font-size: 13.5px; font-weight: 700; color: #1e1b4b; line-height: 1.15; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 10.5px; color: #475569; margin-top: 1px; }
+    .ver-pill {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
+      padding: 3px 8px; border-radius: 999px;
+      background: #ffffff; color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+    p.sub { margin: 0 0 8px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    /* Segmented Pill Tabs */
+    .tabs {
+      display: flex; gap: 4px; margin-bottom: 11px; padding: 4px;
+      background: #e7ecf5; border-radius: 11px;
+    }
+    .tab {
+      flex: 1; padding: 7px 6px; border: none; background: transparent; color: #475569;
+      font-weight: 600; font-size: 11.5px; cursor: pointer; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.45); }
+    .tab.active {
+      background: #ffffff; color: var(--indigo);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .row { display: flex; gap: 6px; margin-bottom: 8px; }
+
+    button.btn {
+      flex: 1; padding: 8px 11px; border: none; border-radius: 9px;
+      font-weight: 600; font-size: 11.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    button.btn:hover:not(:disabled) { transform: translateY(-1px); }
+    button.btn:active:not(:disabled) { transform: scale(0.98); }
+    button.btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    button.btn svg, .tab svg, summary svg { flex: 0 0 auto; }
+
+    .btn-scan { background: #eef2f7; color: #1e293b; border: 1px solid #dbe3ee; }
+    .btn-scan:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-fill {
+      background: var(--indigo); color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.22);
+    }
+    .btn-fill:hover:not(:disabled) { background: var(--indigo-hover); }
+    .btn-ok {
+      background: var(--mint); color: #fff;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+    }
+    .btn-ok:hover:not(:disabled) { background: var(--mint-hover); }
+    .btn-sheet {
+      background: var(--sky); color: #fff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+    }
+    .btn-sheet:hover:not(:disabled) { background: var(--sky-hover); }
+    .btn-muted { background: #f8fafc; color: #334155; border: 1px solid #dbe3ee; }
+    .btn-muted:hover:not(:disabled) { background: #eef2f7; }
+    .btn-danger { background: var(--rose-bg); color: var(--rose-fg); border: 1px solid #fecdd3; }
+    .btn-danger:hover:not(:disabled) { background: #fecdd3; }
+    .btn-sm { padding: 6px 9px; font-size: 11px; border-radius: 8px; }
+
+    .card, .filters, .statbox {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+    }
+    .filters { font-size: 11.5px; }
+    .filters label { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; cursor: pointer; color: #334155; }
+    .filters label:last-child { margin-bottom: 0; }
+    input[type="checkbox"] { accent-color: var(--indigo); width: 14px; height: 14px; cursor: pointer; }
+
+    .card-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: #475569; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 6px;
+      background: #e0e7ff; color: #3730a3;
+      font-size: 10.5px; font-weight: 700; margin-right: 6px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+      background: #e8edf5; color: #334155;
+    }
+    .chip::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: #94a3b8;
+    }
+    .chip.ok { background: #dcfce7; color: #166534; }
+    .chip.ok::before { background: #16a34a; }
+    .chip.bad { background: #ffe4e6; color: #9f1239; }
+    .chip.bad::before { background: #e11d48; }
+    .chip.info { background: #e0e7ff; color: #3730a3; }
+    .chip.info::before { background: #4f46e5; }
+    .chip.live { background: #e0f2fe; color: #075985; }
+    .chip.live::before { background: #0284c7; animation: pulse 1.2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    textarea {
+      width: 100%; border: 1px solid #dbe3ee; border-radius: 9px;
+      padding: 8px 9px; font-family: Consolas, ui-monospace, monospace; font-size: 11px;
+      resize: vertical; background: #fff; color: var(--ink);
+    }
+    textarea:focus, select:focus, input.txt:focus {
+      outline: none; border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+    #jsonInput { height: 155px; }
+    #tpl { height: 110px; }
+
+    .json-status {
+      font-size: 11px; padding: 6px 9px; border-radius: 9px; margin: 6px 0 8px;
+      border: 1px solid var(--border); background: #fff; color: #475569; font-weight: 500;
+    }
+    .json-status.ok { border-color: #86efac; background: #f0fdf4; color: #166534; }
+    .json-status.warn { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+    .json-status.err { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+
+    select {
+      width: 100%; padding: 7px 8px; border: 1px solid #dbe3ee; border-radius: 9px;
+      font-size: 11.5px; background: #fff; margin-bottom: 8px; color: var(--ink);
+    }
+
+    .lbl {
+      font-size: 11px; font-weight: 600; color: #475569; margin: 6px 0 4px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .lbl a { color: var(--indigo); cursor: pointer; font-weight: 600; text-decoration: none; }
+    .lbl a:hover { text-decoration: underline; }
+
+    #leadList {
+      background: #f8fafc; border: 1px solid #dbe3ee; border-radius: 9px;
+      max-height: 160px; overflow-y: auto; margin-bottom: 8px; font-size: 11.5px;
+    }
+    #leadList .empty { padding: 10px; color: var(--muted); text-align: center; }
+    .item { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-bottom: 1px solid #eef2f7; background: #fff; }
+    .item:last-child { border-bottom: none; }
+    .item .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .item .cnt { color: #b45309; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 11px; }
+    .item .det { color: #059669; font-size: 10.5px; white-space: nowrap; font-weight: 600; }
+    .item .tag { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #fef3c7; color: #92400e; white-space: nowrap; font-weight: 600; }
+    .item .tag.late { background: #ffe4e6; color: #9f1239; }
+    .item .tag.done { background: #dcfce7; color: #166534; }
+    .item .tag.undone { background: #ffe4e6; color: #9f1239; }
+    .item .tag.nocontrol { background: #f1f5f9; color: #475569; }
+    .item button { border: 1px solid #dbe3ee; background: #fff; border-radius: 6px; font-size: 10.5px; padding: 2px 7px; cursor: pointer; font-weight: 600; color: #334155; }
+    .item button:hover { background: #eef2f7; }
+
+    .seg { display: flex; gap: 4px; margin-bottom: 7px; padding: 3px; background: #f1f5f9; border-radius: 9px; }
+    .seg button {
+      flex: 1; padding: 5px 6px; border: none; background: transparent; color: #475569;
+      border-radius: 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .seg button.active { background: #0f172a; color: #fff; }
+    .seg button.done-pill.active { background: #10b981; color: #fff; }
+    .seg button.undone-pill.active { background: #e11d48; color: #fff; }
+
+    #preview {
+      background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 9px; padding: 8px 9px;
+      font-size: 11px; white-space: pre-wrap; max-height: 110px; overflow-y: auto; margin-bottom: 8px; color: #334155;
+    }
+
+    .log {
+      margin-top: 8px; padding: 9px 11px; background: #0f172a; color: #e2e8f0;
+      border-radius: 10px; font-size: 11px; line-height: 1.45; max-height: 118px; overflow-y: auto; white-space: pre-wrap;
+      border: 1px solid #1e293b;
+    }
+
+    input.txt {
+      flex: 1; padding: 7px 9px; border: 1px solid #dbe3ee; border-radius: 9px;
+      font-size: 11.5px; background: #fff; min-width: 0; color: var(--ink);
+    }
+
+    .statbox { font-size: 11.5px; line-height: 1.5; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; margin-right: 6px; }
+    .dot.on { background: #10b981; box-shadow: 0 0 0 3px #bbf7d0; }
+
+    #recNet {
+      background: #fff; border: 1px solid #dbe3ee; border-radius: 9px; padding: 7px 9px;
+      font: 11px Consolas, ui-monospace, monospace; max-height: 100px; overflow-y: auto; margin-bottom: 8px; color: #334155; white-space: pre;
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 6px; }
+    .grid2 select { margin-bottom: 0; }
+
+    details.card summary {
+      cursor: pointer; list-style: none; font-size: 11.5px; font-weight: 700; color: #1e293b;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.card summary::-webkit-details-marker { display: none; }
+    details.card[open] summary { margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid #f1f5f9; }
+    .hint-inline { font-size: 10.5px; color: var(--muted); margin: 3px 0 0; line-height: 1.4; }
+    .header-actions { display: flex; align-items: center; gap: 5px; }
+    .guide-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background .15s, border-color .15s;
+    }
+    .guide-pill:hover { background: #e0e7ff; border-color: #a5b4fc; }
+    .rem-banner {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: #0369a1;
+    }
+    .rem-banner.is-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .rem-banner.is-ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .rem-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .rem-body { flex: 1; min-width: 0; line-height: 1.35; }
+    .rem-title { font-weight: 700; font-size: 11.5px; }
+    .rem-sub { font-size: 10.5px; opacity: 0.9; margin-top: 1px; }
+    .rem-chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(15,23,42,0.08);
+      white-space: nowrap;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      padding: 13px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-head-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .modal-close {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: #f1f5f9; color: #0f172a; }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .modal-tab {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .modal-tab.active {
+      background: #ffffff;
+      color: #4338ca;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .guide-list { display: flex; flex-direction: column; gap: 7px; }
+    .guide-step {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .guide-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+    .guide-tip {
+      margin-top: 9px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #3730a3;
+    }
+    .exp-tabs-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+    }
+    .exp-tabs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .exp-tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .exp-tab-pill:has(input:checked) {
+      border-color: #818cf8;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .exp-tab-pill input {
+      margin: 0;
+      accent-color: #4f46e5;
+      cursor: pointer;
+    }
+    .confirm-summary {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11.2px;
+      line-height: 1.5;
+      color: #1e293b;
+      margin-bottom: 10px;
+      max-height: 170px;
+      overflow-y: auto;
+      white-space: pre-line;
+    }
+    .confirm-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .ai-bar {
+      display: flex;
+      gap: 5px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .ai-bar .btn { font-size: 11px; padding: 6px 7px; }
+    .rec-links-box {
+      display: none;
+      margin-top: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 9px;
+      padding: 8px 9px;
+    }
+    .rec-links-box.open { display: block; }
+    .rec-links-head {
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .rec-link-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .rec-link-row:last-child { margin-bottom: 0; }
+    .rec-link-row label {
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #78350f;
+    }
+    .rec-link-row input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 5px 8px;
+      font-size: 11px;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .day-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 0;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      user-select: none;
+    }
+    .day-pill input { display: none; }
+    .day-pill:has(input:checked) {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
   </style>
 </head>
+
 <body>
-  <div class="card">
-    <h1>Privacy Policy — NanoKanbana Feedback Toolkit</h1>
-    <div class="meta">Terakhir diperbarui: 15 Desember 2026</div>
-
-    <p><strong>NanoKanbana Feedback Toolkit</strong> adalah ekstensi browser internal untuk membantu Tutor (MT Feedback &amp; Regular Feedback) serta Team Lead mengelola pengisian feedback, pengingat jadwal, dan mengekspor laporan rekap dari portal kerja <code>nano-kanbana.vercel.app</code>.</p>
-
-    <h2>1. Data yang Diproses</h2>
-    <ul>
-      <li>Ekstensi hanya membaca dan mengisi data halaman portal saat pengguna mengaktifkan fitur Scan atau Auto-Fill secara eksplisit.</li>
-      <li>Pengguna harus sudah login menggunakan akun masing-masing di browser mereka. Ekstensi tidak pernah membaca, meminta, atau menyimpan kata sandi pengguna.</li>
-    </ul>
-
-    <h2>2. Penyimpanan Lokal</h2>
-    <ul>
-      <li>Preferensi pengguna (template pesan pengingat, filter kelipatan 4, draft JSON AI, hasil scan terakhir sementara, serta URL Web App Google Sheet milik pengguna sendiri) disimpan secara lokal di <code>chrome.storage.local</code> pada browser pengguna.</li>
-      <li>Ekstensi ini tidak memiliki server backend eksternal milik pengembang dan tidak mengirim data ke pihak ketiga mana pun.</li>
-    </ul>
-
-    <h2>3. Sinkronisasi Google Sheet (Opsional)</h2>
-    <ul>
-      <li>Jika pengguna mengisi URL Google Apps Script Web App milik mereka sendiri dan menekan tombol <strong>Kirim ke Google Sheet</strong>, data rekap hanya dikirim langsung ke endpoint Google Apps Script yang dimasukkan pengguna tersebut.</li>
-    </ul>
-
-    <h2>4. Izin Ekstensi</h2>
-    <ul>
-      <li><code>activeTab</code> &amp; <code>scripting</code>: membaca daftar lesson/tabel di tab aktif portal dan menjalankan auto-fill form.</li>
-      <li><code>storage</code>: menyimpan pengaturan lokal, template pesan, dan cache hasil scan sementara.</li>
-      <li><code>tabs</code>: menemukan tab portal yang sedang terbuka untuk menjalankan scan paralel atau membaca/mengisi halaman portal di latar belakang tanpa mengganggu tab utama pengguna, lalu menutup tab sementara setelah selesai.</li>
-      <li><code>alarms</code> &amp; <code>notifications</code>: menjadwalkan dan menampilkan notifikasi pengingat lokal di browser pengguna (secara berkala/sebelum deadline) agar Tutor tidak lupa melengkapi feedback.</li>
-      <li><code>host_permissions</code> (<code>nano-kanbana.vercel.app</code>, <code>script.google.com</code>, <code>script.googleusercontent.com</code>): mengakses halaman portal pengguna dan mengirim data ke Google Apps Script Web App milik pengguna.</li>
-    </ul>
-
-    <h2>5. Penghapusan Data</h2>
-    <p>Pengguna dapat menghapus seluruh cache lokal kapan saja menggunakan tombol <strong>Reset</strong> di dalam ekstensi atau dengan menghapus ekstensi dari browser.</p>
+  <!-- HEADER MASCOT -->
+  <div class="brand-bar">
+    <div class="brand-left">
+      <svg class="mascot" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="nkGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6366F1"/>
+            <stop offset="1" stop-color="#10B981"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="7" width="34" height="30" rx="11" fill="url(#nkGrad)"/>
+        <line x1="20" y1="3" x2="20" y2="7" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="20" cy="2.8" r="2.2" fill="#34D399"/>
+        <rect x="8.5" y="13.5" width="23" height="14" rx="7" fill="#0F172A"/>
+        <circle cx="15" cy="20.5" r="2.2" fill="#A5F3FC"/>
+        <circle cx="25" cy="20.5" r="2.2" fill="#A5F3FC"/>
+        <path d="M17.5 23.5C18.5 24.6 21.5 24.6 22.5 23.5" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="11.5" cy="23.5" r="1.4" fill="#FDA4AF" opacity="0.85"/>
+        <circle cx="28.5" cy="23.5" r="1.4" fill="#FDA4AF" opacity="0.85"/>
+        <rect x="13" y="30.5" width="14" height="2.4" rx="1.2" fill="rgba(255,255,255,0.65)"/>
+      </svg>
+      <div>
+        <div class="brand-name">NanoKanbana</div>
+        <div class="brand-sub">Toolkit for Tutor &amp; Team Lead</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="guide-pill" id="btnGuide" title="Buka panduan penggunaan Tutor &amp; Team Lead">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Panduan
+      </button>
+      <span class="ver-pill" id="verPill" title="NanoKanbana Toolkit v5.0">v5.0</span>
+    </div>
   </div>
+
+  <!-- NAVIGATION PILLS -->
+  <div class="tabs">
+    <button class="tab" id="btnTab-tutor">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Tutor
+    </button>
+    <button class="tab" id="btnTab-lead">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+      Team Lead
+    </button>
+    <button class="tab" id="btnTab-rec" style="display:none;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      Rekam UI
+    </button>
+  </div>
+
+  <!-- ===================== TAB TUTOR ===================== -->
+  <div class="pane" id="tab-tutor">
+    <div class="rem-banner" id="tutorReminderBanner">
+      <div class="rem-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div class="rem-body">
+        <div class="rem-title" id="remBannerTitle">Ayok cek feedback siswa MT &amp; Regular hari ini</div>
+        <div class="rem-sub" id="remBannerSub">Klik 1. Cek Kosong &amp; Salin Perintah AI untuk mulai tanpa ribet.</div>
+      </div>
+      <span class="rem-chip" id="remBannerChip">Pengingat</span>
+    </div>
+
+    <div class="card">
+      <h3>Isi Otomatis Feedback Tutor (MT &amp; Regular)</h3>
+      <p class="sub">Cari siswa yang belum diisi dan kirim langsung dari latar belakang tanpa pindah tab.</p>
+
+      <div class="grid2" style="margin-bottom:8px;">
+        <div>
+          <div class="lbl" style="margin-top:0">Target Halaman</div>
+          <select id="tutorTargetMode" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-size:11.5px; background:#fff;">
+            <option value="auto">Otomatis (halaman aktif)</option>
+            <option value="mt">MT Feedback (latar belakang)</option>
+            <option value="regular">Regular Feedback (latar belakang)</option>
+          </select>
+        </div>
+        <div>
+          <div class="lbl" style="margin-top:0">Cakupan Pengecekan</div>
+          <label class="exp-tab-pill" style="width:100%; padding:5.5px 8px; justify-content:flex-start;">
+            <input type="checkbox" id="tutorScanAll" checked />
+            <span>Semua siswa / minggu</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="filters" style="margin-bottom:8px; box-shadow:none; background:#f8fafc;">
+        <label><input type="checkbox" id="skipNotRequired" checked /> Lewati lesson lama yang tidak wajib (MT)</label>
+        <label><input type="checkbox" id="skipUpcoming" checked /> Lewati jadwal yang belum mulai (Upcoming)</label>
+        <label><input type="checkbox" id="onlyIncomplete" checked /> Hanya lesson yang belum diisi / masih Draft</label>
+        <label><input type="checkbox" id="rfAutoSave" checked /> Otomatis klik Save di Regular Feedback</label>
+      </div>
+
+      <div class="row" style="margin-bottom:0;">
+        <button type="button" class="btn btn-scan" id="btnScan">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          1. Cek Kosong &amp; Salin Perintah AI
+        </button>
+        <button type="button" class="btn btn-fill" id="btnFill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          3. Isi Otomatis
+        </button>
+      </div>
+
+      <div class="ai-bar">
+        <button type="button" class="btn btn-muted" id="btnOpenGemini" title="Buka Gemini lalu Paste (Ctrl+V)">2a. Buka Gemini</button>
+        <button type="button" class="btn btn-muted" id="btnOpenChatgpt" title="Buka ChatGPT lalu Paste (Ctrl+V)">2b. Buka ChatGPT</button>
+        <button type="button" class="btn btn-scan" id="btnPasteJson" title="Tempel balasan AI dari clipboard secara 1 klik">Tempel Hasil AI</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lbl" style="margin-top:0;"><span>Hasil Teks dari AI</span><a id="clearJson">kosongkan</a></div>
+      <textarea id="jsonInput" placeholder="Tempel balasan dari Gemini atau ChatGPT di sini..."></textarea>
+      <div class="json-status" id="jsonStatus" style="margin-bottom:0;">Belum ada hasil AI.</div>
+      <div class="rec-links-box" id="recLinksBox">
+        <div class="rec-links-head">Isi Link Rekaman / Project di sini (tidak perlu edit teks AI):</div>
+        <div id="recLinksList"></div>
+      </div>
+    </div>
+
+    <details class="card" id="tutorReminderBox" style="padding:10px 13px; margin-bottom:10px;">
+      <summary>
+        <span>Pengingat Feedback Fleksibel (Maks. 23:59)</span>
+        <span class="badge" id="remStateBadge">Aktif</span>
+      </summary>
+      <div class="filters" style="margin-bottom:8px; box-shadow:none; background:#f8fafc;">
+        <label><input type="checkbox" id="remEnabled" checked /> Aktifkan notifikasi desktop pengingat feedback</label>
+      </div>
+      <div class="row" style="margin-bottom:7px;">
+        <select class="sel" id="remTarget" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-size:11.5px; background:#fff;" title="Halaman yang dibuka saat notifikasi diklik">
+          <option value="both">Target: MT &amp; Regular Feedback</option>
+          <option value="mt">Target: Hanya MT Feedback</option>
+          <option value="regular">Target: Hanya Regular Feedback</option>
+        </select>
+      </div>
+
+      <div class="lbl" style="margin:0 0 4px;">
+        <span>Hari Pengingat</span>
+        <span><a id="btnRemPresetDeadline">Sen &amp; Sel</a> · <a id="btnRemPresetDaily">Tiap Hari</a></span>
+      </div>
+      <div class="day-pills" id="remDaysRow">
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="1" checked /><span>Sen</span></label>
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="2" checked /><span>Sel</span></label>
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="3" /><span>Rab</span></label>
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="4" /><span>Kam</span></label>
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="5" /><span>Jum</span></label>
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="6" /><span>Sab</span></label>
+        <label class="day-pill"><input type="checkbox" class="rem-day-chk" data-day="0" /><span>Min</span></label>
+      </div>
+
+      <div class="row" style="margin-bottom:7px;">
+        <select class="sel" id="remSchedule" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-size:11.5px; background:#fff;">
+          <option value="custom_days">Pola: Jam Tertentu pada Hari Terpilih</option>
+          <option value="interval">Pola: Ulang Setiap Beberapa Jam (Berhenti 23:59)</option>
+        </select>
+      </div>
+
+      <div id="remTimeWrap" class="grid2" style="margin-bottom:7px;">
+        <div>
+          <div class="lbl" style="margin-top:0">Jam Utama (maks 23:59)</div>
+          <input class="txt" id="remTime" type="time" value="19:00" max="23:59" style="width:100%; box-sizing:border-box; padding:5px 7px;" />
+        </div>
+        <div>
+          <div class="lbl" style="margin-top:0">Jam Ke-2 / Akhir (opsional)</div>
+          <input class="txt" id="remTime2" type="time" value="22:30" max="23:59" style="width:100%; box-sizing:border-box; padding:5px 7px;" title="Kosongkan jika hanya ingin 1 jam pengingat" />
+        </div>
+      </div>
+
+      <div id="remIntervalWrap" style="display:none; margin-bottom:7px;">
+        <div class="lbl" style="margin-top:0">Ulang setiap (berhenti otomatis pukul 23:59)</div>
+        <select class="sel" id="remIntervalHours" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-size:11.5px; background:#fff;">
+          <option value="1">Setiap 1 Jam</option>
+          <option value="2">Setiap 2 Jam</option>
+          <option value="3">Setiap 3 Jam</option>
+          <option value="4" selected>Setiap 4 Jam</option>
+          <option value="6">Setiap 6 Jam</option>
+        </select>
+      </div>
+
+      <p class="hint-inline" style="margin:0 0 7px;">Regulasi deadline mingguan: maksimal pukul <b>23:59</b>. Kosongkan Jam Ke-2 jika cukup 1x per hari.</p>
+
+      <div class="row" style="margin-bottom:0; align-items:center;">
+        <button type="button" class="btn btn-scan btn-sm" id="btnTestReminder" style="flex:0 0 auto;">Uji Notifikasi</button>
+        <span class="hint-inline" id="remNextInfo" style="flex:1; margin:0; text-align:right;">Jadwal aktif</span>
+      </div>
+    </details>
+
+    <div class="log" id="log" style="margin-top:0;">[Siap] Klik "1. Cek Kosong &amp; Salin Perintah AI" -&gt; buka Gemini/ChatGPT -&gt; "Tempel Hasil AI" -&gt; "3. Isi Otomatis".</div>
+  </div>
+
+  <!-- ===================== TAB TEAM LEAD ===================== -->
+  <div class="pane" id="tab-lead">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+      <div>
+        <h3 style="margin:0;">Rekap &amp; Ekspor Team Lead</h3>
+      </div>
+      <button type="button" class="btn btn-muted btn-sm" id="btnLeadReset" style="flex:0 0 auto;" title="Bersihkan hasil scan tersimpan &amp; kosongkan memori">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+        Reset
+      </button>
+    </div>
+
+    <div class="chips" id="leadSummaryBar">
+      <span class="chip">Siap scan</span>
+    </div>
+
+    <!-- LANGKAH 1: PILIH & SCAN -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-badge">1</span>Pilih Target &amp; Scan</span>
+        <span id="tlFbCount" style="font-weight:600; color:#4f46e5; text-transform:none;"></span>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="lbl" style="margin-top:0">Mode</div>
+          <select id="leadMode">
+            <option value="auto">Otomatis (tab aktif)</option>
+            <option value="tl_feedback">Feedback Siswa (TL)</option>
+            <option value="monitoring">Monitoring</option>
+            <option value="feedback">Details · Feedback</option>
+            <option value="schedule">Details · Schedule</option>
+            <option value="surveys">Details · Student cards</option>
+            <option value="assessment">Details · Assessment</option>
+          </select>
+        </div>
+        <div>
+          <div class="lbl" style="margin-top:0">Minggu / Periode</div>
+          <select id="weekSel"><option value="">- scan dulu -</option></select>
+        </div>
+      </div>
+
+      <div class="lbl" style="margin-top:2px;">Target Tutor (Feedback Siswa)</div>
+      <select id="tlFbTeacherSel" style="margin-bottom:6px;"><option value="__ALL__">Semua Tutor</option></select>
+      <label style="display:flex; align-items:center; gap:7px; font-size:11.5px; margin-bottom:9px; cursor:pointer; color:#334155;">
+        <input type="checkbox" id="tlFbOnly4" checked /> Hanya lesson kelipatan 4 / Control (ringkas &amp; ringan)
+      </label>
+
+      <div class="row" style="margin-bottom:6px;">
+        <button type="button" class="btn btn-fill" id="btnTlFbBg" title="Ambil data feedback semua tutor &amp; siswa langsung secara paralel tanpa membuka tab">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Scan Cepat (Paralel)
+        </button>
+        <button type="button" class="btn btn-danger" id="btnTlFbBgStop" style="display:none; flex:0 0 auto;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          Stop
+        </button>
+      </div>
+
+      <div class="row" style="margin-bottom:0;">
+        <button type="button" class="btn btn-muted btn-sm" id="btnLeadScan">Ambil Data Mode Ini</button>
+        <button type="button" class="btn btn-muted btn-sm" id="btnLeadDetail">Ambil Siswa</button>
+      </div>
+
+      <div id="tlFbBox" style="display:none; margin-top:6px; padding-top:6px; border-top:1px dashed #e2e8f0;">
+        <div class="row" style="margin-bottom:0;">
+          <button type="button" class="btn btn-muted btn-sm" id="btnTlFbBatch">Cadangan: Scan Klik di Tab Ini</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnTlFbStop" style="display:none; flex:0 0 auto;">Stop Tab</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANGKAH 2: UNDUH & SYNC GOOGLE SHEET -->
+    <div class="card">
+      <div class="card-title">
+        <span><span class="step-badge" style="background:#dcfce7; color:#166534;">2</span>Ekspor &amp; Google Sheet</span>
+        <span style="font-weight:500; text-transform:none; color:#64748b;">Hijau = Done · Merah = Undone</span>
+      </div>
+      <div class="exp-tabs-box" id="exportTabsWrap">
+        <div class="lbl" style="margin:0 0 5px;">
+          <span>Pilih tab yang diunduh / dikirim</span>
+          <a id="btnExportTabToggle">semua</a>
+        </div>
+        <div class="exp-tabs-grid">
+          <label class="exp-tab-pill" id="expTab1Wrap"><input type="checkbox" id="expTab1" checked /><span id="expTab1Lbl">Rekap Per Tutor</span></label>
+          <label class="exp-tab-pill" id="expTab2Wrap"><input type="checkbox" id="expTab2" checked /><span id="expTab2Lbl">Rekap Per Siswa</span></label>
+          <label class="exp-tab-pill" id="expTab3Wrap"><input type="checkbox" id="expTab3" checked /><span id="expTab3Lbl">Feedback Lesson</span></label>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:6px;">
+        <button type="button" class="btn btn-ok" id="btnExportXlsx">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Unduh Excel (.xlsx)
+        </button>
+        <button type="button" class="btn btn-sheet" id="btnPushSheet">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Kirim ke Google Sheet
+        </button>
+      </div>
+      <div class="row" style="margin-bottom:7px;">
+        <button type="button" class="btn btn-scan btn-sm" id="btnExportCsv">Unduh CSV</button>
+        <button type="button" class="btn btn-scan btn-sm" id="btnExportAll">Semua Data (ZIP)</button>
+      </div>
+      <details id="gsheetConfigBox" style="border-top:1px dashed #e2e8f0; padding-top:7px; font-size:11px;">
+        <summary style="cursor:pointer; color:#334155; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
+          <span style="display:inline-flex; align-items:center; gap:5px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.82 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Pengaturan Google Sheet
+          </span>
+          <span id="gsheetStatusLbl" style="font-weight:600; color:#64748b;">belum diatur</span>
+        </summary>
+        <div style="margin-top:7px; display:flex; flex-direction:column; gap:5px;">
+          <input class="txt" id="gsheetUrl" placeholder="URL Web App Apps Script (https://script.google.com/macros/s/.../exec)" style="width:100%;" />
+          <div class="row" style="margin-bottom:0;">
+            <input class="txt" id="gsheetSecret" placeholder="Secret opsional (sama dg Code.gs)" />
+            <button type="button" class="btn btn-muted btn-sm" id="btnTestSheet" style="flex:0 0 auto;">Tes Koneksi</button>
+          </div>
+          <p class="hint-inline">Pasang file <b>gsheet-sync/Code.gs</b> di Apps Script Spreadsheet Anda -&gt; Deploy Web App (Anyone) -&gt; tempel URL-nya di atas.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="log" id="leadLog" style="margin-top:0; margin-bottom:9px;">[Siap] Pilih Mode lalu klik "Ambil Data Mode Ini" (bisa dari tab mana saja tanpa pindah halaman), atau klik "Scan Cepat (Paralel)" untuk Feedback Siswa.</div>
+
+    <!-- LANGKAH 3 (OPSIONAL): PENGINGAT WA & DAFTAR GURU -->
+    <details class="card" id="leadReminderCard">
+      <summary>
+        <span><span class="step-badge" style="background:#f1f5f9; color:#334155;">3</span>Daftar Guru &amp; Pesan WA</span>
+        <span id="leadReminderCount" style="font-size:11px; color:#64748b; font-weight:600;">0 item</span>
+      </summary>
+
+      <div class="lbl" style="margin-top:0;"><span id="leadListTitle">Daftar guru</span><a id="toggleAll">pilih / kosongkan semua</a></div>
+      <div class="seg" id="leadFilterBar">
+        <button type="button" class="undone-pill active" data-filter="undone">Undone (0)</button>
+        <button type="button" class="done-pill" data-filter="done">Done (0)</button>
+        <button type="button" data-filter="all">Semua (0)</button>
+      </div>
+      <div id="leadList"><div class="empty">Belum ada data.</div></div>
+
+      <div class="lbl"><span>Template pesan (<span id="tplModeLbl">Feedback</span>)</span><a id="resetTpl">reset template</a></div>
+      <textarea id="tpl"></textarea>
+      <p class="sub" style="margin-top:4px">Placeholder: {nama} {minggu} {daftar} {terisi} {total} {sisa} {status} {deadline}</p>
+
+      <div class="lbl">Pratinjau (guru pertama yang dipilih)</div>
+      <div id="preview">-</div>
+
+      <div class="row" style="margin-bottom:0;">
+        <button class="btn btn-ok" id="btnCopyAll">Salin Semua Pesan</button>
+        <button class="btn btn-scan" id="btnDownload">Unduh Pesan .txt</button>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===================== TAB REKAM UI ===================== -->
+  <div class="pane" id="tab-rec">
+    <div class="card">
+      <h3>Perekam UI</h3>
+      <p class="sub">Merekam struktur halaman portal (HTML bersih, inventori elemen, skema request) untuk bahan analisis.</p>
+
+      <div class="statbox" id="recStatus" style="margin-bottom:8px; box-shadow:none; background:#f8fafc;">Memeriksa halaman...</div>
+
+      <div class="row">
+        <button class="btn btn-ok" id="btnRecStart">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Mulai Auto
+        </button>
+        <button class="btn btn-scan" id="btnRecStop">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          Berhenti
+        </button>
+      </div>
+
+      <div class="row">
+        <input class="txt" id="recLabel" placeholder="label snapshot (opsional)" />
+        <button class="btn btn-scan" id="btnRecShot" style="flex:0 0 auto">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Snapshot
+        </button>
+      </div>
+
+      <div class="filters" style="box-shadow:none; background:#f8fafc;">
+        <label><input type="checkbox" id="optAnon" checked /> Samarkan nama orang (alias Nama-001, ...)</label>
+        <label><input type="checkbox" id="optValues" /> Sertakan contoh nilai di skema request/input</label>
+      </div>
+
+      <div class="row" style="margin-bottom:0;">
+        <button class="btn btn-fill" id="btnRecDownload">Unduh ZIP</button>
+        <button class="btn btn-danger" id="btnRecClear" style="flex:0 0 auto">Kosongkan</button>
+      </div>
+    </div>
+
+    <div class="lbl">Request terakhir</div>
+    <div id="recNet">-</div>
+
+    <div class="log" id="recLog" style="margin-top:0;">[Siap] Buka halaman portal, lalu klik "Mulai Auto".</div>
+  </div>
+
+  <!-- MODAL PANDUAN PENGGUNAAN -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-head-title" id="guideTitle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Panduan Penggunaan NanoKanbana
+        </div>
+        <button type="button" class="modal-close" id="btnCloseGuide">Tutup</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab active" id="guideTab-tutor">Panduan Tutor</button>
+        <button type="button" class="modal-tab" id="guideTab-lead">Panduan Team Lead</button>
+      </div>
+
+      <div id="guidePane-tutor">
+        <div class="guide-list">
+          <div class="guide-step">
+            <span class="guide-num">1</span>
+            <div>Pastikan sudah login di portal AlgoNova. Pilih <b>Target Halaman</b> (<b>MT</b> atau <b>Regular Feedback</b>), lalu klik <b>1. Cek Kosong &amp; Salin Perintah AI</b> — bisa dijalankan dari tab mana saja tanpa harus membuka halamannya dulu.</div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">2</span>
+            <div>Klik <b>2a. Buka Gemini</b> atau <b>2b. Buka ChatGPT</b>, tempel (Ctrl+V) perintahnya, lalu salin seluruh balasan AI.</div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">3</span>
+            <div>Kembali ke ekstensi lalu klik <b>Tempel Hasil AI</b>. Jika ada lesson Control yang butuh link rekaman, cukup tempel di <b>kotak kuning</b> yang muncul otomatis (tidak perlu mengedit teks kode).</div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">4</span>
+            <div>Klik <b>3. Isi Otomatis</b> lalu konfirmasi. Ekstensi akan mengisi dan menyimpan seluruh feedback secara otomatis (termasuk pindah antar siswa/minggu).</div>
+          </div>
+        </div>
+        <div class="guide-tip">
+          <b>Pengingat Fleksibel (Maks. 23:59):</b> Pilih hari pengingat (Sen–Min) dan atur hingga 2 jam pengingat atau pola ulang tiap beberapa jam (berhenti otomatis pukul 23:59 sesuai regulasi deadline).
+        </div>
+      </div>
+
+      <div id="guidePane-lead" style="display:none;">
+        <div class="guide-list">
+          <div class="guide-step">
+            <span class="guide-num">1</span>
+            <div>Login sebagai Team Lead dan buka <b>/portal/team-lead/feedback</b> (atau halaman Monitoring).</div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">2</span>
+            <div>Buka tab <b>Team Lead</b> lalu klik <b>Scan Cepat (Paralel)</b> untuk menarik progres seluruh tutor dan siswa. Tombol <b>Stop</b> bisa ditekan kapan saja dan data parsial tetap tersimpan.</div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">3</span>
+            <div>Gunakan filter <b>Minggu / Periode</b>, <b>Target Tutor</b>, atau centang <b>Hanya lesson kelipatan 4</b> untuk menyaring laporan Control Lesson.</div>
+          </div>
+          <div class="guide-step">
+            <span class="guide-num">4</span>
+            <div>Pilih <b>Unduh Excel (.xlsx)</b> (hijau = Done, merah = Undone), <b>Kirim ke Google Sheet</b> (anti-duplikat per Tanggal, Jam, Lesson, dan Periode), atau buat pesan pengingat WA massal di bagian <b>Pengingat Tutor</b>.</div>
+          </div>
+        </div>
+        <div class="guide-tip">
+          <b>Catatan Privasi:</b> Semua data hanya diproses di browser Anda saat login aktif dan dikirim hanya ke URL Google Apps Script yang Anda isi sendiri.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI SUBMIT -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitleText">
+    <div class="modal-card" style="max-width:390px;">
+      <div class="modal-head">
+        <div class="modal-head-title" id="confirmTitleText">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="confirmHeading">Konfirmasi Pengiriman</span>
+        </div>
+        <button type="button" class="modal-close" id="btnConfirmCancelX">Tutup</button>
+      </div>
+      <div id="confirmDesc" style="font-size:11.8px; color:#334155; line-height:1.45; margin-bottom:8px;"></div>
+      <div class="confirm-summary" id="confirmDetails"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-muted" id="btnConfirmCancel" style="flex:1;">Batal</button>
+        <button type="button" class="btn btn-ok" id="btnConfirmOk" style="flex:1.4;">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+  <script src="tl-fb-runner.js"></script>
+  <script src="lead.js"></script>
+  <script src="rec.js"></script>
 </body>
+
 </html>
